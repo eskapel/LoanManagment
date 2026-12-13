@@ -1,0 +1,96 @@
+@LoanManagement_HostAddress = http://localhost:5085
+
+###
+# 1) Двама клиента
+POST {{LoanManagement_HostAddress}}/api/clients
+Content-Type: application/json
+
+{ "FirstName": "Иван", "LastName": "Петров", "PhoneNumber": "+359889123765", "Email": "ipetrov@gmail.com" }
+
+###
+POST {{LoanManagement_HostAddress}}/api/clients
+Content-Type: application/json
+
+{ "FirstName": "Петър", "LastName": "Иванов", "PhoneNumber": "+359889321567", "Email": "pivanov@gmail.com" }
+
+###
+# 2) Четири заема, както в примера
+POST {{LoanManagement_HostAddress}}/api/loans
+Content-Type: application/json
+
+{ "ClientId": 1, "ReceivedAt": "2025-01-01T00:00:00Z", "TotalAmount": 1000, "ReturnedAmount": 500 }
+
+###
+POST {{LoanManagement_HostAddress}}/api/loans
+Content-Type: application/json
+
+{ "ClientId": 1, "ReceivedAt": "2025-01-01T00:00:00Z", "TotalAmount": 20000, "ReturnedAmount": 10000 }
+
+###
+POST {{LoanManagement_HostAddress}}/api/loans
+Content-Type: application/json
+
+{ "ClientId": 2, "ReceivedAt": "2025-01-02T00:00:00Z", "TotalAmount": 100, "ReturnedAmount": 100 }
+
+###
+POST {{LoanManagement_HostAddress}}/api/loans
+Content-Type: application/json
+
+{ "ClientId": 2, "ReceivedAt": "2025-05-01T00:00:00Z", "TotalAmount": 200, "ReturnedAmount": 0 }
+
+###
+# 3) Четене
+GET {{LoanManagement_HostAddress}}/api/clients
+
+###
+GET {{LoanManagement_HostAddress}}/api/clients/1
+
+###
+GET {{LoanManagement_HostAddress}}/api/loans
+
+###
+GET {{LoanManagement_HostAddress}}/api/loans/4
+
+###
+# 4) Редакция
+PUT {{LoanManagement_HostAddress}}/api/clients
+Content-Type: application/json
+
+{ "Id": 1, "FirstName": "Иван123", "LastName": "Петров", "PhoneNumber": "+359889123765", "Email": "ipetrov@gmail.com" }
+
+###
+PUT {{LoanManagement_HostAddress}}/api/loans
+Content-Type: application/json
+
+{ "Id": 4, "ClientId": 2, "ReceivedAt": "2025-05-01T00:00:00Z", "TotalAmount": 200, "ReturnedAmount": 100 }
+
+###
+# 5) Триене: клиент 1 има дългове -> очакваш 400
+DELETE {{LoanManagement_HostAddress}}/api/clients/1
+
+###
+# Нов клиент без заеми (би трябвало да е Id 3)
+POST {{LoanManagement_HostAddress}}/api/clients
+Content-Type: application/json
+
+{ "FirstName": "Тест", "LastName": "Тестов", "PhoneNumber": "+359888000000", "Email": "test@test.bg" }
+
+###
+# него може да се изтрие; смени 3 с Id-то, което си получил
+DELETE {{LoanManagement_HostAddress}}/api/clients/3
+
+###
+DELETE {{LoanManagement_HostAddress}}/api/loans/4
+@id=0
+DELETE {{LoanManagment_HostAddress}}/api/clients?id={{id}}
+
+###
+
+POST {{LoanManagment_HostAddress}}/api/clients
+Content-Type: application/json
+
+{
+  //ClientDto
+}
+
+###
